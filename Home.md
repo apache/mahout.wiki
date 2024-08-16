@@ -22,3 +22,28 @@ pip install -U poetry
 poetry install
 pip install git+https://github.com/apache/mahout.git@main
 ```
+
+## Getting Started
+
+Here is a simple example to get you started with QuMat:
+
+```
+from qumat.qumat import QuMat  
+  
+backend_config = {  
+    'backend_name': 'qiskit',  # Choose between 'amazon_braket', 'cirq', 'qiskit'  
+    'backend_options': {  
+        'simulator_type': 'qasm_simulator',  
+        'shots': 1024  
+    }  
+}  
+  
+qumat_instance = QuMat(backend_config)  
+qumat_instance.create_empty_circuit(2)  
+qumat_instance.apply_hadamard_gate(0)  
+qumat_instance.apply_cnot_gate(0, 1)  
+result = qumat_instance.execute_circuit()  
+print(result)  
+```
+
+
