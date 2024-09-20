@@ -1,0 +1,7 @@
+1. *Dataset Prep:* Use an existing toy binary classification dataset from [this qiskit example](https://github.com/qiskit-community/qiskit-machine-learning/blob/main/docs/tutorials/03_quantum_kernel.ipynb). The CSV is generated [here](https://github.com/tdnaugle/mahout/blob/kernel-features/examples/data/kernel_example_data.csv) in my kernel dev branch if you’d like to glance at it.
+    1. Note: this data is generated using the ad_hoc_data function in the  qiskit-machine-learning library
+1. *Data Encoding:* recreate "from scratch" the effect of ZZFeatureMap on the dataset, but using circuits with a Cirq backend
+    1. ZZFeatureMap is a ubiquitous example feature map used in Qiskit, and it utilizes a special implementation of angle encoding. First introduced in [this paper](https://arxiv.org/pdf/1804.11326)
+1. *Kernel Calculation:* recreate "from scratch" the effect of FidelityKernel, using circuits with a Cirq backend
+1. *Validation:* Return an identical outcome to the Qiskit SVM example using pieces constructed in the preceding steps
+1. With the current learnings in hand, ideate possible designs which allow a from-scratch implementation of the necessary data encoding and kernel calculation in a backend-agnostic way (at the very least between Qiskit and Cirq)
